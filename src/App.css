@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  transition: 0.3s;
+}
+
+.dark-mode {
+  background: #111;
+  color: white;
+}
+
+.navbar {
+  width: 100%;
+  height: 70px;
+  background: #222;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 30px;
+  transition: 0.4s;
+}
+
+.show {
+  top: 0;
+}
+
+.hide {
+  top: -100px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.search-box input {
+  width: 250px;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a,
+.nav-links span {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.active-link {
+  color: orange;
+}
+
+.dropdown-menu,
+.profile-dropdown {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  background: white;
+  color: black;
+  min-width: 120px;
+  list-style: none;
+  display: none;
+  border-radius: 5px;
+}
+
+.dropdown:hover .dropdown-menu,
+.profile-menu:hover .profile-dropdown {
+  display: block;
+}
+
+.dropdown-menu li,
+.profile-dropdown li {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dropdown-menu li:hover,
+.profile-dropdown li:hover {
+  background: lightgray;
+}
+
+button {
+  padding: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.content {
+  padding-top: 80px;
+}
+
+section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+}
+
+#home {
+  background: lightblue;
+}
+
+#about {
+  background: lightgreen;
+}
+
+#services {
+  background: lightcoral;
+}
+
+#contact {
+  background: lightgoldenrodyellow;
+}
+
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: -100%;
+    width: 250px;
+    height: 100vh;
+    background: #333;
+    flex-direction: column;
+    padding-top: 30px;
+    transition: 0.4s;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+}
